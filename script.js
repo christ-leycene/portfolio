@@ -205,10 +205,8 @@ function cmdLink(href){
 }
 
 function renderHome(){
-  setTimeout(initRain, 0);
   return `
     <div class="home-hero">
-      <canvas id="rain"></canvas>
       <div class="home-hero-inner">
         <img class="home-photo" src="${PHOTO_SRC}" alt="Christ Leycene Dushimirimana">
         <div>
@@ -380,51 +378,6 @@ function render(){
 
 window.addEventListener("hashchange", render);
 window.addEventListener("DOMContentLoaded", render);
-
-// --- light matrix rain, home hero only, re-inits every time home renders ---
-function initRain(){
-  const canvas = document.getElementById("rain");
-  if(!canvas) return;
-  const ctx = canvas.getContext("2d");
-  const chars = "01アイウエオカキクケコ<>/{}#$";
-  const fontSize = 14;
-  let cols, drops;
-
-  function resize(){
-    canvas.width = canvas.offsetWidth;
-    canvas.height = canvas.offsetHeight;
-    cols = Math.floor(canvas.width / fontSize);
-    drops = new Array(cols).fill(0).map(()=>Math.random() * -30);
-  }
-  resize();
-
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function draw(){
-    if(!document.body.contains(canvas)) {
-      clearInterval(timer);
-      window.removeEventListener("resize", resize);
-      return;
-    }
-    ctx.fillStyle = currentTheme === "light" ? "rgba(248,249,255,0.2)" : "rgba(6,16,10,0.15)";
-    ctx.fillRect(0,0,canvas.width,canvas.height);
-    ctx.font = fontSize + "px monospace";
-    for(let i=0;i<cols;i++){
-      const ch = chars[Math.floor(Math.random()*chars.length)];
-      ctx.fillStyle = currentTheme === "light" ? "#555ec2" : "#9298e8";
-      ctx.fillText(ch, i*fontSize, drops[i]*fontSize);
-      if(drops[i]*fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
-      drops[i]++;
-    }
-  }
-  let timer;
-  if(!reduceMotion){
-    window.addEventListener("resize", resize);
-    timer = setInterval(draw, 70);
-  } else {
-    draw();
-  }
-}
-
 
 // --- certificate lightbox ---
 let certModalTrigger = null;

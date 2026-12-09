@@ -111,26 +111,19 @@ h2.sec .mono { display: block; margin-bottom: 7px; color: var(--accent); font-si
 main > p { max-width: 72ch; color: var(--text); }
 
 .home-hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   margin: 0 0 34px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: linear-gradient(115deg, var(--hero-from), var(--hero-to));
 }
-.home-hero #rain { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: 0.16; }
-.home-hero-inner { display: flex; align-items: center; gap: 30px; padding: 38px; }
+.home-hero-inner { display: flex; align-items: center; gap: 42px; }
 .home-photo {
-  width: 124px;
-  height: 124px;
+  width: 280px;
+  height: 340px;
   flex: 0 0 auto;
   border: 1px solid var(--accent-dim);
   border-radius: 4px;
   object-fit: cover;
   filter: grayscale(15%);
 }
-.home-hero-inner > div { max-width: 620px; }
+.home-hero-inner > div { max-width: 560px; }
 .home-hero .kicker { margin-bottom: 8px; color: var(--accent); font-size: 12px; }
 .home-hero h1 { margin: 0; font-size: 30px; line-height: 1.25; font-weight: 600; }
 .home-hero .role { margin-top: 10px; color: var(--accent-strong); font-size: 14px; }
@@ -263,14 +256,17 @@ footer { padding: 25px 24px 38px; border-top: 1px solid var(--line); color: var(
   cursor: pointer;
 }
 
+@media (max-width: 760px) {
+  .home-hero-inner { align-items: flex-start; flex-direction: column; gap: 24px; }
+  .home-photo { width: min(100%, 240px); height: 280px; }
+}
+
 @media (max-width: 650px) {
   nav.top { align-items: flex-start; flex-direction: column; gap: 8px; padding: 12px 20px; }
   .header-controls { width: 100%; justify-content: flex-end; }
   .navlinks { gap: 8px 17px; }
   .navlinks a { font-size: 12px; }
   main { width: min(100% - 36px, 900px); padding-top: 34px; }
-  .home-hero-inner { align-items: flex-start; flex-direction: column; gap: 20px; padding: 24px; }
-  .home-photo { width: 92px; height: 92px; }
   .home-hero h1 { font-size: 26px; }
   .cert-thumb { width: 76px; height: 55px; }
   .contact-links a { align-items: flex-start; }
