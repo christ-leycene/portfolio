@@ -1,28 +1,41 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gazoux — Portfolio</title>
+<title>Cybelex — Portfolio</title>
+<meta name="description" content="Christ Leycene Dushimirimana's cybersecurity and cyber intelligence portfolio.">
 <link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<nav class="top">
-  <div class="brand">gazoux<span>.dev</span></div>
+<nav class="top" aria-label="Main navigation" id="mainNav">
+  <div class="brand">cybelex<span>.dev</span></div>
   <div class="navlinks" id="navlinks">
-    <a data-go="home">Home</a>
-    <a data-go="about">Profile</a>
-    <a data-go="projects">Projects</a>
-    <a data-go="certifications">Certifications</a>
-    <a data-go="contact">Contact</a>
+    <a href="#home" data-go="home" data-label="navHome">Home</a>
+    <a href="#about" data-go="about" data-label="navProfile">Profile</a>
+    <a href="#projects" data-go="projects" data-label="navProjects">Projects</a>
+    <a href="#certifications" data-go="certifications" data-label="navCertifications">Certifications</a>
+    <a href="#contact" data-go="contact" data-label="navContact">Contact</a>
+  </div>
+  <div class="header-controls">
+    <div class="segmented" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+    </div>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Dark theme. Switch to light theme" title="Switch theme">
+      <span class="theme-icon" aria-hidden="true">☾</span>
+    </button>
   </div>
 </nav>
 
 <main id="app"></main>
 
-<footer>© 2026 Christ Leycene Dushimirimana — Cybersecurity &amp; Cyber Intelligence</footer>
+<footer id="siteFooter">© 2026 Christ Leycene Dushimirimana — Cybersecurity &amp; Cyber Intelligence</footer>
 
 <script src="script.js"></script>
 </body>
